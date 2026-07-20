@@ -31,6 +31,50 @@ export default function ComparePage() {
 
   const [result, setResult] = useState<CompareResult | null>(null);
 
+   const [selectedCriteria, setSelectedCriteria] = useState<string[]>([]);
+
+
+  const criteriaOptions = [
+  {
+    id: "hooks",
+    label: "Hooks",
+  },
+  {
+    id: "retention",
+    label: "Retention",
+  },
+  {
+    id: "likes",
+    label: "Likes",
+  },
+  {
+    id: "views",
+    label: "Views",
+  },
+  {
+    id: "comments",
+    label: "Comments",
+  },
+  {
+    id: "engagement",
+    label: "Engagement",
+  },
+];
+
+
+
+function toggleCriteria(id: string) {
+  setSelectedCriteria((prev) => {
+
+    if (prev.includes(id)) {
+      return prev.filter((item) => item !== id);
+    }
+
+    return [...prev, id];
+
+  });
+}
+
 
 
   function handleCompare() {
@@ -127,7 +171,17 @@ export default function ComparePage() {
               value={urlA}
               onChange={(e)=>setUrlA(e.target.value)}
               placeholder="Paste first video URL..."
-              className="rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
+              className="
+              rounded-xl 
+              border border-slate-300 
+              bg-white
+          px-4 
+py-3 
+text-slate-900
+placeholder:text-slate-400
+outline-none
+focus:border-blue-500
+"
             />
 
 
@@ -136,11 +190,72 @@ export default function ComparePage() {
               value={urlB}
               onChange={(e)=>setUrlB(e.target.value)}
               placeholder="Paste second video URL..."
-              className="rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
+              className="
+rounded-xl 
+border border-slate-300 
+bg-white
+px-4 
+py-3 
+text-slate-900
+placeholder:text-slate-400
+outline-none
+focus:border-blue-500
+"
             />
 
 
           </div>
+
+
+
+          {/* Comparison Criteria */}
+
+<div className="mt-6">
+
+  <p className="text-sm font-semibold text-slate-900">
+    Compare based on:
+  </p>
+
+
+  <div className="mt-3 flex flex-wrap gap-3">
+
+    {criteriaOptions.map((item) => (
+
+      <button
+        key={item.id}
+        type="button"
+        onClick={() => toggleCriteria(item.id)}
+        className={`
+          rounded-full
+          border
+          px-4
+          py-2
+          text-sm
+          transition
+
+          ${
+            selectedCriteria.includes(item.id)
+              ? 
+              "border-slate-900 bg-slate-900 text-white"
+              :
+              "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+          }
+        `}
+      >
+
+        {
+          selectedCriteria.includes(item.id)
+            ? `✓ ${item.label}`
+            : item.label
+        }
+
+      </button>
+
+    ))}
+
+  </div>
+
+</div>
 
 
 

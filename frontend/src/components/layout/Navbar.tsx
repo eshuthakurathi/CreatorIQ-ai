@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { LineChart, ArrowLeftRight, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import LoginModal from "@/components/auth/AuthModal";
 
 export default function Navbar() {
   const [featuresOpen, setFeaturesOpen] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
 
   return (
+    <>
     <nav className="sticky top-0 z-50 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 bg-white/80 backdrop-blur-md">
 
       {/* Logo */}
@@ -90,16 +93,21 @@ export default function Navbar() {
 </a>
 
       </div>
-
-
-      {/* Login */}
-      <button
-        className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 transition hover:bg-white/70"
-      >
-        Login
-      </button>
-
+{/* Login */}
+<button
+  onClick={() => setShowLogin(true)}
+  className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 transition hover:bg-white/70"
+>
+  Login
+</button>
 
     </nav>
-  );
+
+    {showLogin && (
+      <LoginModal
+        onClose={() => setShowLogin(false)}
+      />
+    )}
+  </>
+);
 }
