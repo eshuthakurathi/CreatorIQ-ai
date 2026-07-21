@@ -6,15 +6,78 @@ import { useState } from "react";
 
 type AuthModalProps = {
   onClose: () => void;
+  setUser: (user: any) => void;
 };
 
 type Mode = "login" | "signup";
 
 export default function AuthModal({
   onClose,
+  setUser,
 }: AuthModalProps) {
 
   const [mode, setMode] = useState<Mode>("login");
+  const [error, setError] = useState("");
+  const [name, setName] = useState("");
+const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+const [confirmPassword, setConfirmPassword] = useState("");
+
+
+function handleSubmit() {
+
+  setError("");
+
+  if (mode === "signup") {
+
+    if (!name.trim()) {
+      setError("Please enter your name");
+      return;
+    }
+
+    if (!email.trim()) {
+      setError("Please enter your email");
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailPattern.test(email)) {
+  setError("Please enter a valid email address");
+  return;
+}
+
+    if (!password.trim()) {
+      setError("Please enter your password");
+      return;
+    }
+
+    if (!confirmPassword.trim()) {
+      setError("Please confirm your password");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+  setError("Passwords do not match");
+  return;
+}
+
+setUser({
+  name: name,
+  email: email,
+});
+
+setName("");
+setEmail("");
+setPassword("");
+setConfirmPassword("");
+
+
+onClose();
+
+  }
+
+}
 
   return (
     <div
@@ -76,10 +139,33 @@ export default function AuthModal({
           </span>
           <div className="h-px flex-1 bg-slate-500" />
         </div>
+
+        {mode === "signup" && (
+  <input
+    type="text"
+    placeholder="Name"
+     value={name}
+    onChange={(e) => setName(e.target.value)}
+    className="
+    w-full
+    rounded-xl
+    border border-slate-300
+    px-4 py-3
+    text-slate-900
+    placeholder:text-slate-600
+    outline-none
+    "
+  />
+)}
+
+
 <input
   type="email"
   placeholder="Email"
+  value={email}
+onChange={(e) => setEmail(e.target.value)}
   className="
+  mt-4
   w-full
   rounded-xl
   border border-slate-300
@@ -92,6 +178,8 @@ export default function AuthModal({
 <input
   type="password"
   placeholder="Password"
+  value={password}
+onChange={(e) => setPassword(e.target.value)}
   className="
   mt-4
   w-full
@@ -104,7 +192,34 @@ export default function AuthModal({
   "
 />
 
+
+{mode === "signup" && (
+  <input
+    type="password"
+    placeholder="Confirm Password"
+    value={confirmPassword}
+onChange={(e) => setConfirmPassword(e.target.value)}
+    className="
+    mt-4
+    w-full
+    rounded-xl
+    border border-slate-300
+    px-4 py-3
+    text-slate-900
+    placeholder:text-slate-600
+    outline-none
+    "
+  />
+)}
+
+{error && (
+  <p className="mt-3 text-sm text-red-500">
+    {error}
+  </p>
+)}
+
         <button
+        onClick={handleSubmit}
           className="
           mt-5
           w-full
@@ -115,7 +230,7 @@ export default function AuthModal({
           text-white
           "
         >
-          Login
+         {mode === "login" ? "Login" : "Create Account"}
         </button>
 
       <p className="mt-5 text-center text-sm text-slate-600">

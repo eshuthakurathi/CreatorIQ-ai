@@ -3,11 +3,17 @@
 import Link from "next/link";
 import { LineChart, ArrowLeftRight, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import LoginModal from "@/components/auth/AuthModal";
+import AuthModal from "@/components/auth/AuthModal";
+
 
 export default function Navbar() {
   const [featuresOpen, setFeaturesOpen] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+ const [user, setUser] = useState<{
+  name: string;
+  email: string;
+} | null>(null);
+const [profileOpen, setProfileOpen] = useState(false);
 
   return (
     <>
@@ -94,20 +100,104 @@ export default function Navbar() {
 
       </div>
 {/* Login */}
-<button
-  onClick={() => setShowLogin(true)}
-  className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 transition hover:bg-white/70"
->
-  Login
-</button>
+{user ? (
+  <div className="relative">
+
+    <div
+      onClick={() => setProfileOpen(!profileOpen)}
+      className="
+      h-10 w-10
+      rounded-full
+      bg-slate-900
+      text-white
+      flex items-center justify-center
+      font-medium
+      cursor-pointer
+      "
+    >
+      {user.name.charAt(0).toUpperCase()}
+    </div>
+
+
+    {profileOpen && (
+      <div
+        className="
+        absolute right-0 mt-3
+        w-52
+        rounded-xl
+        border border-slate-200
+        bg-white
+        p-4
+        shadow-lg
+        "
+      >
+
+        <p className="text-sm font-medium text-slate-900">
+          {user.name}
+        </p>
+
+        <p className="text-xs text-slate-500">
+          {user.email}
+        </p>
+
+        <hr className="my-3" />
+
+        <button
+          className="
+          w-full
+          text-left
+          text-sm
+          text-slate-700
+          hover:text-slate-900
+          "
+        >
+          History
+        </button>
+
+        <button
+          className="
+          mt-2
+          w-full
+          text-left
+          text-sm
+          text-slate-700
+          hover:text-slate-900
+          "
+        >
+          Logout
+        </button>
+
+      </div>
+    )}
+
+  </div>
+
+) : (
+  <button
+    onClick={() => setShowLogin(true)}
+    className="
+    rounded-full 
+    border border-slate-300 
+    px-4 py-2 
+    text-sm 
+    font-medium 
+    text-slate-800 
+    transition 
+    hover:bg-white/70
+    "
+  >
+    Login
+  </button>
+)}
 
     </nav>
 
     {showLogin && (
-      <LoginModal
-        onClose={() => setShowLogin(false)}
-      />
-    )}
+  <AuthModal
+    onClose={() => setShowLogin(false)}
+    setUser={setUser}
+  />
+)}
   </>
 );
 }
