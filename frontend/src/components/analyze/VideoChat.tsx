@@ -1,94 +1,64 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
 
 type Message = {
-  role: "user" | "assistant";
+  role: 'user' | 'assistant';
   content: string;
 };
 
 export default function VideoChat() {
-
-  const [question, setQuestion] = useState("");
+  const [question, setQuestion] = useState('');
 
   const [messages, setMessages] = useState<Message[]>([
     {
-      role: "assistant",
+      role: 'assistant',
       content:
-        "I have analyzed this video. Ask me anything about its performance, engagement, hooks, retention, or audience behavior.",
+        'I have analyzed this video. Ask me anything about its performance, engagement, hooks, retention, or audience behavior.',
     },
   ]);
 
-
   const chatEndRef = useRef<HTMLDivElement | null>(null);
-
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({
-      behavior: "smooth",
+      behavior: 'smooth',
     });
   }, [messages]);
 
-
-
   function handleSend() {
-
     if (!question.trim()) return;
 
-
     const userMessage: Message = {
-      role: "user",
+      role: 'user',
       content: question,
     };
 
-
     let aiResponse: Message = {
-      role: "assistant",
+      role: 'assistant',
       content:
-        "This is a demo response. Later this will come from the AI backend.",
+        'This is a demo response. Later this will come from the AI backend.',
     };
-
 
     const q = question.toLowerCase();
 
-
-    if (q.includes("perform")) {
-
+    if (q.includes('perform')) {
       aiResponse.content =
-        "This video performed well because the first 5 seconds created curiosity and maintained strong audience retention.";
-
-    } 
-    
-    else if (q.includes("strongest")) {
-
+        'This video performed well because the first 5 seconds created curiosity and maintained strong audience retention.';
+    } else if (q.includes('strongest')) {
       aiResponse.content =
-        "The strongest part was the opening hook. Viewers stayed engaged during the first 15 seconds.";
-
-    } 
-    
-    else if (q.includes("improve")) {
-
+        'The strongest part was the opening hook. Viewers stayed engaged during the first 15 seconds.';
+    } else if (q.includes('improve')) {
       aiResponse.content =
-        "Try introducing the value proposition earlier and use more visual pattern interruptions.";
-
+        'Try introducing the value proposition earlier and use more visual pattern interruptions.';
     }
 
+    setMessages((prev) => [...prev, userMessage, aiResponse]);
 
-    setMessages((prev) => [
-      ...prev,
-      userMessage,
-      aiResponse,
-    ]);
-
-
-    setQuestion("");
-
+    setQuestion('');
   }
 
-
-
   return (
-
     <div
       className="
       sticky
@@ -99,18 +69,13 @@ export default function VideoChat() {
       p-5
       "
     >
-
-
       <h3 className="text-lg font-semibold text-slate-900">
         Ask anything about this video
       </h3>
 
-
       <p className="mt-1 text-sm text-slate-500">
         Explore hooks, retention, audience behavior, and improvements.
       </p>
-
-
 
       <div
         className="
@@ -121,9 +86,7 @@ export default function VideoChat() {
         pr-2
         "
       >
-
         {messages.map((message, index) => (
-
           <div
             key={index}
             className={`
@@ -134,35 +97,26 @@ export default function VideoChat() {
               leading-6
 
               ${
-                message.role === "user"
-                ? "ml-auto max-w-[80%] bg-slate-900 text-white"
-                : "max-w-[80%] border border-slate-200 bg-white text-slate-900"
+                message.role === 'user'
+                  ? 'ml-auto max-w-[80%] bg-slate-900 text-white'
+                  : 'max-w-[80%] border border-slate-200 bg-white text-slate-900'
               }
             `}
           >
-
             {message.content}
-
           </div>
-
         ))}
 
-
         <div ref={chatEndRef} />
-
       </div>
 
-
-
       <div className="mt-4 flex gap-2">
-
-
         <input
           value={question}
-          onChange={(e)=>setQuestion(e.target.value)}
+          onChange={(e) => setQuestion(e.target.value)}
 
-          onKeyDown={(e)=>{
-            if(e.key==="Enter"){
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
               handleSend();
             }
           }}
@@ -183,7 +137,6 @@ export default function VideoChat() {
           "
         />
 
-
         <button
           onClick={handleSend}
 
@@ -197,12 +150,7 @@ export default function VideoChat() {
         >
           Send
         </button>
-
-
       </div>
-
-
     </div>
-
   );
 }

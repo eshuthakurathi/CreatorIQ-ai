@@ -1,28 +1,23 @@
-import { 
-  FaYoutube,
-  FaInstagram,
-  FaTiktok
-} from "react-icons/fa";
+import { FaYoutube, FaInstagram, FaTiktok } from 'react-icons/fa';
 
-import { SiYoutubeshorts } from "react-icons/si";
-
+import { SiYoutubeshorts } from 'react-icons/si';
 
 const platforms = [
   {
-    name: "YouTube",
-    icon: <FaYoutube className="text-red-600 text-lg" />
+    name: 'YouTube',
+    icon: <FaYoutube className="text-red-600 text-lg" />,
   },
   {
-    name: "Instagram Reels",
-    icon: <FaInstagram className="text-pink-500 text-lg" />
+    name: 'Instagram Reels',
+    icon: <FaInstagram className="text-pink-500 text-lg" />,
   },
   {
-    name: "TikTok",
-    icon: <FaTiktok className="text-black text-lg" />
+    name: 'TikTok',
+    icon: <FaTiktok className="text-black text-lg" />,
   },
   {
-    name: "YouTube Shorts",
-    icon: <SiYoutubeshorts className="text-red-600 text-lg" />
+    name: 'YouTube Shorts',
+    icon: <SiYoutubeshorts className="text-red-600 text-lg" />,
   },
 ];
 

@@ -1,14 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import GradientBackground from "@/components/layout/GradientBackground";
-import VideoChat from "@/components/analyze/VideoChat";
-import VideoInfo from "@/components/analyze/VideoInfo";
+import GradientBackground from '@/components/layout/GradientBackground';
+import VideoChat from '@/components/analyze/VideoChat';
+import VideoInfo from '@/components/analyze/VideoInfo';
 import InsightCard from '@/components/analyze/InsightCard';
 import RecommendationCard from '@/components/analyze/RecommendationCard';
-import LoadingState from "@/components/analyze/LoadingState";
-import AnalyzeHero from "@/components/analyze/AnalyzeHero";
-import VideoInput from "@/components/analyze/VideoInput";
+import LoadingState from '@/components/analyze/LoadingState';
+import AnalyzeHero from '@/components/analyze/AnalyzeHero';
+import VideoInput from '@/components/analyze/VideoInput';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -29,57 +29,44 @@ export default function AnalyzePage() {
     }, 9000);
   }
 
+  return (
+    <GradientBackground>
+      <div className="mx-auto mt-14 w-full max-w-5xl px-6">
+        {/* Hero + Input + Loading */}
 
- 
-return (
-  <GradientBackground>
-
-    <div className="mx-auto mt-14 w-full max-w-5xl px-6">
-
-
-      {/* Hero + Input + Loading */}
-
-{status !== 'success' && (
-<div
-  className="
+        {status !== 'success' && (
+          <div
+            className="
   flex
   flex-col
   items-center
   text-center
   pt-24
   "
->
-    <AnalyzeHero />
+          >
+            <AnalyzeHero />
 
+            <VideoInput
+              url={url}
+              setUrl={(value) => {
+                setUrl(value);
 
-    <VideoInput
-      url={url}
-      setUrl={(value) => {
-        setUrl(value);
-
-        if (status === "error") {
-          setStatus("idle");
-        }
-      }}
-      status={status}
-      handleAnalyze={handleAnalyze}
-    />
-
-
+                if (status === 'error') {
+                  setStatus('idle');
+                }
+              }}
+              status={status}
+              handleAnalyze={handleAnalyze}
+            />
 
             {/* Loading appears directly below button */}
-          
 
-         {status === 'loading' && <LoadingState />}
-          
+            {status === 'loading' && <LoadingState />}
 
-
-
-          {/* Error */}
-          {status === 'error' && (
-
-            <div
-              className="
+            {/* Error */}
+            {status === 'error' && (
+              <div
+                className="
               mt-4
               rounded-xl
               border border-red-200
@@ -88,43 +75,30 @@ return (
               text-sm
               text-red-600
               "
-            >
-              Please paste a valid video URL to continue.
-            </div>
+              >
+                Please paste a valid video URL to continue.
+              </div>
+            )}
+          </div>
+        )}
 
-          )}
+        {/* Results */}
+        {status === 'success' && (
+          <div className="mt-10  pb-12 space-y-6">
+            {/* Video Information */}
+            <VideoInfo />
 
+            {/* Key Insight */}
+            <InsightCard />
 
-        </div>
+            {/* Recommendation */}
+            <RecommendationCard />
 
-      )}
-
-
-
-
-
-      {/* Results */}
-      {status === 'success' && (
-
-        <div className="mt-10  pb-12 space-y-6">
-       {/* Video Information */}
-        <VideoInfo />
-
-       {/* Key Insight */}
-        <InsightCard/>
-
-       {/* Recommendation */}
-        <RecommendationCard/>
-
-         {/* Chat */}
-          <VideoChat />
-
-        </div>
-
-      )}
-
-    </div>
-
-  </GradientBackground>
-);
+            {/* Chat */}
+            <VideoChat />
+          </div>
+        )}
+      </div>
+    </GradientBackground>
+  );
 }
