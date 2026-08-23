@@ -1,17 +1,12 @@
 'use client';
 
 import Button from '@/components/ui/button';
-import {
-  signupSchema,
-  type SignupFormData,
-} from '@/lib/validation/authSchemas';
+import { useAuth } from '@/hooks/useAuth';
 import Input from '@/components/ui/input';
 import type { User } from '@/types/user';
 import { X } from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 
 type AuthModalProps = {
   onClose: () => void;
@@ -23,24 +18,10 @@ type Mode = 'login' | 'signup';
 export default function AuthModal({ onClose, setUser }: AuthModalProps) {
   const [mode, setMode] = useState<Mode>('login');
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<SignupFormData>({
-    resolver: zodResolver(signupSchema),
+  const { register, handleSubmit, errors, onSubmit } = useAuth({
+    setUser,
+    onSuccess: onClose,
   });
-
-  function onSubmit(data: SignupFormData) {
-    setUser({
-      name: data.name,
-      email: data.email,
-    });
-
-    reset();
-    onClose();
-  }
 
   return (
     <div

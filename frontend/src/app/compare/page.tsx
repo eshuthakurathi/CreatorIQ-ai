@@ -1,5 +1,6 @@
 'use client';
 
+import { useCriteriaToggle } from '@/hooks/useCriteriaToggle';
 import Button from '@/components/ui/button';
 import Input from '@/components/ui/input';
 import { useState } from 'react';
@@ -25,7 +26,7 @@ export default function ComparePage() {
 
   const [result, setResult] = useState<CompareResult | null>(null);
 
-  const [selectedCriteria, setSelectedCriteria] = useState<string[]>([]);
+  const { selectedCriteria, toggleCriteria } = useCriteriaToggle();
 
   const criteriaOptions = [
     {
@@ -53,16 +54,6 @@ export default function ComparePage() {
       label: 'Engagement',
     },
   ];
-
-  function toggleCriteria(id: string) {
-    setSelectedCriteria((prev) => {
-      if (prev.includes(id)) {
-        return prev.filter((item) => item !== id);
-      }
-
-      return [...prev, id];
-    });
-  }
 
   function handleCompare() {
     if (!urlA.trim() || !urlB.trim()) {
