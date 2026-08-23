@@ -6,6 +6,8 @@ import { useState } from 'react';
 import VideoCard, { type VideoMetrics } from '@/components/compare/VideoCard';
 import GradientBackground from '@/components/layout/GradientBackground';
 
+type Status = 'idle' | 'loading' | 'success' | 'error';
+
 type CompareResult = {
   videoA: VideoMetrics;
   videoB: VideoMetrics;
@@ -18,8 +20,8 @@ export default function ComparePage() {
   const [urlA, setUrlA] = useState('');
   const [urlB, setUrlB] = useState('');
 
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [status, setStatus] = useState<Status>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const [result, setResult] = useState<CompareResult | null>(null);
 
@@ -64,15 +66,14 @@ export default function ComparePage() {
 
   function handleCompare() {
     if (!urlA.trim() || !urlB.trim()) {
-      setError('Please paste both video URLs.');
+      setErrorMessage('Please paste both video URLs.');
+      setStatus('error');
       return;
     }
 
-    setError('');
-    setLoading(true);
+    setStatus('loading');
     setResult(null);
 
-    // Mock AI analysis
     setTimeout(() => {
       const dummyResult: CompareResult = {
         videoA: {
@@ -103,10 +104,9 @@ export default function ComparePage() {
       };
 
       setResult(dummyResult);
-      setLoading(false);
+      setStatus('success');
     }, 1500);
   }
-
   return (
     <GradientBackground>
       <div className="mx-auto mt-20 w-full max-w-4xl px-6">
@@ -175,18 +175,18 @@ export default function ComparePage() {
             </div>
           </div>
 
-          {error && <p className="mt-4 text-sm text-red-500">{error}</p>}
+          {status === 'error' && (
+            <p className="mt-4 text-sm text-red-500">{errorMessage}</p>
+          )}
 
           <Button
             onClick={handleCompare}
-            disabled={loading}
+            disabled={status === 'loading'}
             className="mt-6 w-full"
           >
-            {loading ? 'Analyzing Videos...' : 'Compare Videos'}
+            {status === 'loading' ? 'Analyzing Videos...' : 'Compare Videos'}
           </Button>
         </div>
-
-        {/* Result Section */}
 
         {result && (
           <div className="mt-10 space-y-6">
