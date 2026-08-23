@@ -1,5 +1,6 @@
 'use client';
 
+import Button from '@/components/ui/button';
 import Input from '@/components/ui/input';
 import { useState } from 'react';
 import VideoCard, { type VideoMetrics } from '@/components/compare/VideoCard';
@@ -176,13 +177,13 @@ export default function ComparePage() {
 
           {error && <p className="mt-4 text-sm text-red-500">{error}</p>}
 
-          <button
+          <Button
             onClick={handleCompare}
             disabled={loading}
-            className="mt-6 w-full rounded-xl bg-slate-900 py-3 text-white transition hover:bg-slate-800 disabled:opacity-50"
+            className="mt-6 w-full"
           >
             {loading ? 'Analyzing Videos...' : 'Compare Videos'}
-          </button>
+          </Button>
         </div>
 
         {/* Result Section */}

@@ -1,5 +1,6 @@
 'use client';
 
+import Button from '@/components/ui/button';
 import {
   signupSchema,
   type SignupFormData,
@@ -154,20 +155,9 @@ export default function AuthModal({ onClose, setUser }: AuthModalProps) {
             </>
           )}
 
-          <button
-            type="submit"
-            className="
-          mt-5
-          w-full
-          rounded-xl
-          bg-slate-900
-          py-3
-         font-medium
-          text-white
-          "
-          >
+          <Button type="submit" className="mt-5 w-full">
             {mode === 'login' ? 'Login' : 'Create Account'}
-          </button>
+          </Button>
         </form>
 
         <p className="mt-5 text-center text-sm text-slate-600">

@@ -1,3 +1,4 @@
+import Button from '@/components/ui/button';
 import Input from '@/components/ui/input';
 type VideoInputProps = {
   url: string;
@@ -23,24 +24,14 @@ export default function VideoInput({
           className="flex-1 focus:ring-2 focus:ring-[#FF5A36]/50"
         />
 
-        <button
+        <Button
           type="button"
           disabled={status === 'loading'}
           onClick={handleAnalyze}
-
-          className="
-          rounded-xl
-          bg-slate-900
-          px-6 py-3
-          font-medium
-          text-white
-          transition-opacity
-          hover:opacity-90
-          disabled:opacity-50
-          "
+          className="px-6"
         >
           {status === 'loading' ? 'Analyzing...' : 'Analyze Video'}
-        </button>
+        </Button>
       </div>
     </div>
   );
