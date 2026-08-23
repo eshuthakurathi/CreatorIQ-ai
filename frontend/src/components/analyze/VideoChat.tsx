@@ -34,7 +34,7 @@ export default function VideoChat() {
       content: question,
     };
 
-    let aiResponse: Message = {
+    const aiResponse: Message = {
       role: 'assistant',
       content:
         'This is a demo response. Later this will come from the AI backend.',

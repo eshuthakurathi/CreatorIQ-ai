@@ -98,22 +98,27 @@ export default function Navbar() {
         {/* Navigation */}
         <div className="flex items-center gap-8 text-sm font-medium text-slate-700">
           {/* Home */}
-          <a href="/#home" className="transition hover:text-slate-900">
+          <Link href="/#home" className="transition hover:text-slate-900">
             Home
-          </a>
+          </Link>
 
           <div
-            className="relative"
+            className="relative flex items-center gap-1"
             ref={featuresRef}
             onMouseEnter={() => setFeaturesOpen(true)}
             onMouseLeave={() => setFeaturesOpen(false)}
           >
+            <Link href="/#features" className="transition hover:text-slate-900">
+              Features
+            </Link>
+
             <button
               ref={featuresButtonRef}
               type="button"
               aria-expanded={featuresOpen}
               aria-haspopup="true"
               aria-controls="features-menu"
+              aria-label="Toggle features menu"
               onClick={() =>
                 featuresOpen
                   ? closeFeaturesMenu(false)
@@ -122,14 +127,13 @@ export default function Navbar() {
               onKeyDown={(e) => {
                 if (e.key === 'ArrowDown') {
                   e.preventDefault();
-                  openFeaturesMenu(true); // opens AND moves focus into the menu
+                  openFeaturesMenu(true);
                 } else if (e.key === 'Escape') {
                   closeFeaturesMenu(true);
                 }
               }}
-              className="flex items-center gap-1 transition hover:text-slate-900"
+              className="flex items-center transition hover:text-slate-900"
             >
-              Features
               <ChevronDown
                 aria-hidden="true"
                 className={cn(
@@ -138,6 +142,8 @@ export default function Navbar() {
                 )}
               />
             </button>
+
+            {/* Dropdown */}
 
             {/* Dropdown */}
             <div
@@ -192,9 +198,9 @@ export default function Navbar() {
           </div>
 
           {/* About */}
-          <a href="/#about" className="transition hover:text-slate-900">
+          <Link href="/#about" className="transition hover:text-slate-900">
             About
-          </a>
+          </Link>
         </div>
         {/* Login */}
         {user ? (

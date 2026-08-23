@@ -1,5 +1,9 @@
 'use client';
 
+import {
+  signupSchema,
+  type SignupFormData,
+} from '@/lib/validation/authSchemas';
 import Input from '@/components/ui/input';
 import type { User } from '@/types/user';
 import { X } from 'lucide-react';
@@ -7,7 +11,6 @@ import { FcGoogle } from 'react-icons/fc';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 
 type AuthModalProps = {
   onClose: () => void;
@@ -15,33 +18,6 @@ type AuthModalProps = {
 };
 
 type Mode = 'login' | 'signup';
-
-const signupSchema = z
-  .object({
-    name: z.string().trim().min(1, 'Please enter your name'),
-    email: z
-      .string()
-      .trim()
-      .min(1, 'Please enter your email')
-      .email('Please enter a valid email address'),
-    password: z
-      .string()
-      .min(8, 'Password must be at least 8 characters')
-      .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
-      .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
-      .regex(/[0-9]/, 'Password must contain at least one number')
-      .regex(
-        /[^A-Za-z0-9]/,
-        'Password must contain at least one special character',
-      ),
-    confirmPassword: z.string().min(1, 'Please confirm your password'),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'],
-  });
-
-type SignupFormData = z.infer<typeof signupSchema>;
 
 export default function AuthModal({ onClose, setUser }: AuthModalProps) {
   const [mode, setMode] = useState<Mode>('login');
@@ -197,7 +173,7 @@ export default function AuthModal({ onClose, setUser }: AuthModalProps) {
         <p className="mt-5 text-center text-sm text-slate-600">
           {mode === 'login' ? (
             <>
-              Don't have an account?{' '}
+              Don&apos;t have an account?{' '}
               <button
                 onClick={() => setMode('signup')}
                 className="font-medium text-slate-900"

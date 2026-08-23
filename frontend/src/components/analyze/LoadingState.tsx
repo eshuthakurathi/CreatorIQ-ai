@@ -25,7 +25,7 @@ export default function LoadingState() {
     }, 2000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [steps.length]);
 
   return (
     <div className="mt-6 text-center">
