@@ -1,5 +1,6 @@
 'use client';
 
+import { analyzeVideo } from '@/services/videoService';
 import type { Status } from '@/types/status';
 import { useState } from 'react';
 import GradientBackground from '@/components/layout/GradientBackground';
@@ -15,7 +16,7 @@ export default function AnalyzePage() {
   const [url, setUrl] = useState('');
   const [status, setStatus] = useState<Status>('idle');
 
-  function handleAnalyze() {
+  async function handleAnalyze() {
     if (!url.trim()) {
       setStatus('error');
       return;
@@ -23,9 +24,9 @@ export default function AnalyzePage() {
 
     setStatus('loading');
 
-    setTimeout(() => {
-      setStatus('success');
-    }, 9000);
+    await analyzeVideo(url);
+
+    setStatus('success');
   }
 
   return (

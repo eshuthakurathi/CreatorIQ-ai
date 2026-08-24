@@ -1,5 +1,6 @@
 'use client';
 
+import { compareVideos } from '@/services/videoService';
 import type { CompareResult } from '@/types/compareResult';
 import type { Status } from '@/types/status';
 import { useCriteriaToggle } from '@/hooks/useCriteriaToggle';
@@ -48,7 +49,7 @@ export default function ComparePage() {
     },
   ];
 
-  function handleCompare() {
+ async function handleCompare() {
     if (!urlA.trim() || !urlB.trim()) {
       setErrorMessage('Please paste both video URLs.');
       setStatus('error');
@@ -58,39 +59,12 @@ export default function ComparePage() {
     setStatus('loading');
     setResult(null);
 
-    setTimeout(() => {
-      const dummyResult: CompareResult = {
-        videoA: {
-          title: 'How I Built My Morning Routine',
-          views: 2100000,
-          likes: 85000,
-          comments: 4200,
-          engagementRate: 6.2,
-          retention: '72%',
-        },
+    const compareResult = await compareVideos(urlA, urlB);
 
-        videoB: {
-          title: 'My Productive Day Explained',
-          views: 650000,
-          likes: 21000,
-          comments: 1200,
-          engagementRate: 3.8,
-          retention: '48%',
-        },
-
-        winner: 'Video A',
-
-        insight:
-          'Video A performed better because it created curiosity within the first 3 seconds and maintained stronger audience retention.',
-
-        recommendation:
-          'Use a stronger opening hook, show the final result earlier, and reduce the explanation before delivering value.',
-      };
-
-      setResult(dummyResult);
-      setStatus('success');
-    }, 1500);
+    setResult(compareResult);
+    setStatus('success');
   }
+
   return (
     <GradientBackground>
       <div className="mx-auto mt-20 w-full max-w-4xl px-6">

@@ -1,5 +1,6 @@
 'use client';
 
+import { useAuthContext } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { LineChart, ArrowLeftRight, ChevronDown } from 'lucide-react';
@@ -13,10 +14,7 @@ const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), {
 export default function Navbar() {
   const [featuresOpen, setFeaturesOpen] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
-  const [user, setUser] = useState<{
-    name: string;
-    email: string;
-  } | null>(null);
+  const { user, setUser } = useAuthContext();
   const [profileOpen, setProfileOpen] = useState(false);
 
   const featuresRef = useRef<HTMLDivElement>(null);
