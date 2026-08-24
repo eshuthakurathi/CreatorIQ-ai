@@ -1,9 +1,10 @@
+import type { Status } from '@/types/status';
 import Button from '@/components/ui/button';
 import Input from '@/components/ui/input';
 type VideoInputProps = {
   url: string;
   setUrl: (url: string) => void;
-  status: 'idle' | 'loading' | 'success' | 'error';
+  status: Status;
   handleAnalyze: () => void;
 };
 

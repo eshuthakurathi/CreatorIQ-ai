@@ -1,9 +1,5 @@
+import type { Message } from '@/types/message';
 import { useEffect, useRef, useState } from 'react';
-
-type Message = {
-  role: 'user' | 'assistant';
-  content: string;
-};
 
 export function useChat() {
   const [question, setQuestion] = useState('');

@@ -1,21 +1,14 @@
 'use client';
 
+import type { CompareResult } from '@/types/compareResult';
+import type { Status } from '@/types/status';
 import { useCriteriaToggle } from '@/hooks/useCriteriaToggle';
 import Button from '@/components/ui/button';
 import Input from '@/components/ui/input';
 import { useState } from 'react';
-import VideoCard, { type VideoMetrics } from '@/components/compare/VideoCard';
+import VideoCard from '@/components/compare/VideoCard';
+
 import GradientBackground from '@/components/layout/GradientBackground';
-
-type Status = 'idle' | 'loading' | 'success' | 'error';
-
-type CompareResult = {
-  videoA: VideoMetrics;
-  videoB: VideoMetrics;
-  winner: string;
-  insight: string;
-  recommendation: string;
-};
 
 export default function ComparePage() {
   const [urlA, setUrlA] = useState('');

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Status } from '@/types/status';
 import { useState } from 'react';
 import GradientBackground from '@/components/layout/GradientBackground';
 import VideoChat from '@/components/analyze/VideoChat';
@@ -9,8 +10,6 @@ import RecommendationCard from '@/components/analyze/RecommendationCard';
 import LoadingState from '@/components/analyze/LoadingState';
 import AnalyzeHero from '@/components/analyze/AnalyzeHero';
 import VideoInput from '@/components/analyze/VideoInput';
-
-type Status = 'idle' | 'loading' | 'success' | 'error';
 
 export default function AnalyzePage() {
   const [url, setUrl] = useState('');
