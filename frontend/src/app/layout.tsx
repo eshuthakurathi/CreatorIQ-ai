@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 
@@ -16,6 +16,30 @@ export const metadata: Metadata = {
   title: 'CreatorIQ.ai',
   description:
     'Stop Guessing. Start Growing. Analyze videos with AI-powered insights and recommendations.',
+  metadataBase: new URL('https://creatoriq.ai'),
+  openGraph: {
+    title: 'CreatorIQ.ai',
+    description:
+      'Stop Guessing. Start Growing. Analyze videos with AI-powered insights and recommendations.',
+    url: 'https://creatoriq.ai', //mock url it is
+    siteName: 'CreatorIQ.ai',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'CreatorIQ.ai',
+    description:
+      'Stop Guessing. Start Growing. Analyze videos with AI-powered insights and recommendations.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({
