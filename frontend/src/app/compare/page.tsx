@@ -11,6 +11,33 @@ import VideoCard from '@/components/compare/VideoCard';
 
 import GradientBackground from '@/components/layout/GradientBackground';
 
+const criteriaOptions = [
+  {
+    id: 'hooks',
+    label: 'Hooks',
+  },
+  {
+    id: 'retention',
+    label: 'Retention',
+  },
+  {
+    id: 'likes',
+    label: 'Likes',
+  },
+  {
+    id: 'views',
+    label: 'Views',
+  },
+  {
+    id: 'comments',
+    label: 'Comments',
+  },
+  {
+    id: 'engagement',
+    label: 'Engagement',
+  },
+];
+
 export default function ComparePage() {
   const [urlA, setUrlA] = useState('');
   const [urlB, setUrlB] = useState('');
@@ -21,33 +48,6 @@ export default function ComparePage() {
   const [result, setResult] = useState<CompareResult | null>(null);
 
   const { selectedCriteria, toggleCriteria } = useCriteriaToggle();
-
-  const criteriaOptions = [
-    {
-      id: 'hooks',
-      label: 'Hooks',
-    },
-    {
-      id: 'retention',
-      label: 'Retention',
-    },
-    {
-      id: 'likes',
-      label: 'Likes',
-    },
-    {
-      id: 'views',
-      label: 'Views',
-    },
-    {
-      id: 'comments',
-      label: 'Comments',
-    },
-    {
-      id: 'engagement',
-      label: 'Engagement',
-    },
-  ];
 
   async function handleCompare() {
     if (!urlA.trim() || !urlB.trim()) {
