@@ -12,6 +12,7 @@ import LoadingState from '@/components/analyze/LoadingState';
 import AnalyzeHero from '@/components/analyze/AnalyzeHero';
 import VideoInput from '@/components/analyze/VideoInput';
 
+
 export default function AnalyzePage() {
   const [url, setUrl] = useState('');
   const [status, setStatus] = useState<Status>('idle');
