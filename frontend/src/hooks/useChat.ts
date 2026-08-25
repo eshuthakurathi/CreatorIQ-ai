@@ -6,6 +6,7 @@ export function useChat() {
 
   const [messages, setMessages] = useState<Message[]>([
     {
+      id: crypto.randomUUID(),
       role: 'assistant',
       content:
         'I have analyzed this video. Ask me anything about its performance, engagement, hooks, retention, or audience behavior.',
@@ -24,11 +25,13 @@ export function useChat() {
     if (!question.trim()) return;
 
     const userMessage: Message = {
+      id: crypto.randomUUID(),
       role: 'user',
       content: question,
     };
 
     const aiResponse: Message = {
+      id: crypto.randomUUID(),
       role: 'assistant',
       content:
         'This is a demo response. Later this will come from the AI backend.',

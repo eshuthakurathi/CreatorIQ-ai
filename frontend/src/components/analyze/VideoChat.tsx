@@ -33,9 +33,9 @@ export default function VideoChat() {
         pr-2
         "
       >
-        {messages.map((message, index) => (
+        {messages.map((message) => (
           <div
-            key={index}
+            key={message.id}
             className={`
               rounded-2xl
               px-4
