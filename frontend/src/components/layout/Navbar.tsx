@@ -259,9 +259,13 @@ export default function Navbar() {
                 </button>
 
                 <button
-                  type="button"
-                  role="menuitem"
-                  className="
+  type="button"
+  role="menuitem"
+  onClick={() => {
+    setUser(null);
+    setProfileOpen(false);
+  }}
+  className="
           mt-2
           w-full
           text-left
@@ -269,9 +273,9 @@ export default function Navbar() {
           text-slate-700
           hover:text-slate-900
           "
-                >
-                  Logout
-                </button>
+>
+  Logout
+</button>
               </div>
             )}
           </div>
