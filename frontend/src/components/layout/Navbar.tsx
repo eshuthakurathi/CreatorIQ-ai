@@ -21,7 +21,6 @@ export default function Navbar() {
   const featuresButtonRef = useRef<HTMLButtonElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
 
-  // refs to the two menu items, in order
   const menuItemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
   function closeFeaturesMenu(returnFocus: boolean) {
@@ -32,7 +31,6 @@ export default function Navbar() {
   function openFeaturesMenu(focusFirst: boolean) {
     setFeaturesOpen(true);
     if (focusFirst) {
-      // wait for menu to render, then focus first item
       requestAnimationFrame(() => menuItemRefs.current[0]?.focus());
     }
   }
@@ -51,12 +49,10 @@ export default function Navbar() {
       e.preventDefault();
       closeFeaturesMenu(true);
     } else if (e.key === 'Tab') {
-      // let it close naturally when tabbing away
       closeFeaturesMenu(false);
     }
   }
 
-  // Close on Escape globally (profile menu + fallback)
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
@@ -67,7 +63,6 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Close on click outside
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (
@@ -89,7 +84,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 bg-white/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-50 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-3 bg-white/80 backdrop-blur-md">
         {/* Logo */}
         <div className="text-xl font-bold text-slate-900">CreatorIQ.ai</div>
 

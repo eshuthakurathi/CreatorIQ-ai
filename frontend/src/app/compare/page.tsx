@@ -1,5 +1,6 @@
 'use client';
 
+import Navbar from '@/components/layout/Navbar';
 import { compareVideos } from '@/services/videoService';
 import type { CompareResult } from '@/types/compareResult';
 import type { Status } from '@/types/status';
@@ -67,6 +68,7 @@ export default function ComparePage() {
 
   return (
     <GradientBackground>
+      <Navbar />
       <div className="mx-auto mt-20 w-full max-w-4xl px-6">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-slate-900">

@@ -1,5 +1,6 @@
 'use client';
 
+import Navbar from '@/components/layout/Navbar';
 import { analyzeVideo } from '@/services/videoService';
 import type { Status } from '@/types/status';
 import { useState } from 'react';
@@ -31,6 +32,7 @@ export default function AnalyzePage() {
 
   return (
     <GradientBackground>
+      <Navbar />
       <div className="mx-auto mt-14 w-full max-w-5xl px-6">
         {/* Hero + Input + Loading */}
 
