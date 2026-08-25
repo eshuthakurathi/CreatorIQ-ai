@@ -49,7 +49,7 @@ export default function ComparePage() {
     },
   ];
 
- async function handleCompare() {
+  async function handleCompare() {
     if (!urlA.trim() || !urlB.trim()) {
       setErrorMessage('Please paste both video URLs.');
       setStatus('error');

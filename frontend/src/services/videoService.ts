@@ -1,7 +1,5 @@
 import type { CompareResult } from '@/types/compareResult';
 
-
-
 export function analyzeVideo(_url: string): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(() => {
