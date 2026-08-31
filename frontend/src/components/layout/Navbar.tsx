@@ -1,10 +1,10 @@
 'use client';
 
-import { useAuthContext } from '@/context/AuthContext';
-import { cn } from '@/lib/utils';
 import Link from 'next/link';
-import { LineChart, ArrowLeftRight, ChevronDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import FeaturesMenu from '@/components/layout/FeaturesMenu';
+import { useAuthContext } from '@/context/AuthContext';
+
 import dynamic from 'next/dynamic';
 
 const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), {
@@ -12,48 +12,17 @@ const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), {
 });
 
 export default function Navbar() {
-  const [featuresOpen, setFeaturesOpen] = useState(false);
+  
   const [showLogin, setShowLogin] = useState(false);
   const { user, setUser } = useAuthContext();
   const [profileOpen, setProfileOpen] = useState(false);
 
-  const featuresRef = useRef<HTMLDivElement>(null);
-  const featuresButtonRef = useRef<HTMLButtonElement>(null);
+
+  
   const profileRef = useRef<HTMLDivElement>(null);
 
-  const menuItemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
-  function closeFeaturesMenu(returnFocus: boolean) {
-    setFeaturesOpen(false);
-    if (returnFocus) featuresButtonRef.current?.focus();
-  }
-
-  function openFeaturesMenu(focusFirst: boolean) {
-    setFeaturesOpen(true);
-    if (focusFirst) {
-      requestAnimationFrame(() => menuItemRefs.current[0]?.focus());
-    }
-  }
-
-  function handleMenuKeyDown(e: React.KeyboardEvent, index: number) {
-    const items = menuItemRefs.current;
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      const next = items[index + 1] ?? items[0];
-      next?.focus();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      const prev = items[index - 1] ?? items[items.length - 1];
-      prev?.focus();
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      closeFeaturesMenu(true);
-    } else if (e.key === 'Tab') {
-      closeFeaturesMenu(false);
-    }
-  }
-
-  useEffect(() => {
+useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         setProfileOpen(false);
@@ -65,12 +34,7 @@ export default function Navbar() {
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (
-        featuresRef.current &&
-        !featuresRef.current.contains(e.target as Node)
-      ) {
-        setFeaturesOpen(false);
-      }
+      
       if (
         profileRef.current &&
         !profileRef.current.contains(e.target as Node)
@@ -95,100 +59,8 @@ export default function Navbar() {
             Home
           </Link>
 
-          <div
-            className="relative flex items-center gap-1"
-            ref={featuresRef}
-            onMouseEnter={() => setFeaturesOpen(true)}
-            onMouseLeave={() => setFeaturesOpen(false)}
-          >
-            <Link href="/#features" className="transition hover:text-slate-900">
-              Features
-            </Link>
+          <FeaturesMenu />
 
-            <button
-              ref={featuresButtonRef}
-              type="button"
-              aria-expanded={featuresOpen}
-              aria-haspopup="true"
-              aria-controls="features-menu"
-              aria-label="Toggle features menu"
-              onClick={() =>
-                featuresOpen
-                  ? closeFeaturesMenu(false)
-                  : openFeaturesMenu(false)
-              }
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowDown') {
-                  e.preventDefault();
-                  openFeaturesMenu(true);
-                } else if (e.key === 'Escape') {
-                  closeFeaturesMenu(true);
-                }
-              }}
-              className="flex items-center transition hover:text-slate-900"
-            >
-              <ChevronDown
-                aria-hidden="true"
-                className={cn(
-                  'h-3.5 w-3.5 transition-transform duration-200',
-                  featuresOpen && 'rotate-180',
-                )}
-              />
-            </button>
-
-            {/* Dropdown */}
-
-            {/* Dropdown */}
-            <div
-              id="features-menu"
-              role="menu"
-              aria-label="Features"
-              className={cn(
-                'absolute left-0 top-full z-50 w-60 pt-3  transition-all duration-150',
-                featuresOpen
-                  ? 'visible translate-y-0 opacity-100'
-                  : 'invisible -translate-y-1 opacity-0',
-              )}
-            >
-              <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-900/10">
-                <Link
-                  href="/analyze"
-                  role="menuitem"
-                  ref={(el) => {
-                    menuItemRefs.current[0] = el;
-                  }}
-                  tabIndex={featuresOpen ? 0 : -1}
-                  onClick={() => closeFeaturesMenu(false)}
-                  onKeyDown={(e) => handleMenuKeyDown(e, 0)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:bg-slate-50 focus:outline-none"
-                >
-                  <LineChart
-                    aria-hidden="true"
-                    className="h-4 w-4 text-slate-400"
-                  />
-                  Analyze Video
-                </Link>
-
-                <Link
-                  href="/compare"
-                  role="menuitem"
-                  ref={(el) => {
-                    menuItemRefs.current[1] = el;
-                  }}
-                  tabIndex={featuresOpen ? 0 : -1}
-                  onClick={() => closeFeaturesMenu(false)}
-                  onKeyDown={(e) => handleMenuKeyDown(e, 1)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:bg-slate-50 focus:outline-none"
-                >
-                  <ArrowLeftRight
-                    aria-hidden="true"
-                    className="h-4 w-4 text-slate-400"
-                  />
-                  Compare Videos
-                </Link>
-              </div>
-            </div>
-          </div>
 
           {/* About */}
           <Link href="/#about" className="transition hover:text-slate-900">
@@ -221,63 +93,126 @@ export default function Navbar() {
               {user.name.charAt(0).toUpperCase()}
             </button>
 
-            {profileOpen && (
-              <div
-                id="profile-menu"
-                role="menu"
-                aria-label="Account"
-                className="
-        absolute right-0 mt-3
-        w-52
-        rounded-xl
-        border border-slate-200
-        bg-white
-        p-4
-        shadow-lg
-        "
-              >
-                <p className="text-sm font-medium text-slate-900">
-                  {user.name}
-                </p>
+           {profileOpen && (
+  <div
+    id="profile-menu"
+    role="menu"
+    aria-label="Account"
+    className="
+      absolute right-0 mt-3
+      w-52
+      rounded-xl
+      border border-slate-200
+      bg-white
+      p-4
+      shadow-lg
+    "
+  >
+    <p className="text-sm font-medium text-slate-900">
+      {user.name}
+    </p>
 
-                <p className="text-xs text-slate-500">{user.email}</p>
+    <p className="text-xs text-slate-500">
+      {user.email}
+    </p>
 
-                <hr className="my-3" />
+    <hr className="my-3" />
 
-                <button
-                  type="button"
-                  role="menuitem"
-                  className="
-          w-full
-          text-left
-          text-sm
-          text-slate-700
-          hover:text-slate-900
-          "
-                >
-                  History
-                </button>
+    <Link
+      href="/pricing"
+      className="
+        block
+        text-sm
+        text-slate-700
+        hover:text-slate-900
+      "
+      onClick={() => setProfileOpen(false)}
+    >
+      💎 Upgrade to Pro
+    </Link>
 
-                <button
-  type="button"
-  role="menuitem"
-  onClick={() => {
-    setUser(null);
-    setProfileOpen(false);
-  }}
-  className="
-          mt-2
-          w-full
-          text-left
-          text-sm
-          text-slate-700
-          hover:text-slate-900
-          "
->
-  Logout
-</button>
-              </div>
-            )}
+    <button
+      type="button"
+      role="menuitem"
+      className="
+        mt-2
+        w-full
+        text-left
+        text-sm
+        text-slate-700
+        hover:text-slate-900
+      "
+    >
+      📜 History
+    </button>
+
+    <button
+      type="button"
+      role="menuitem"
+      className="
+        mt-2
+        w-full
+        text-left
+        text-sm
+        text-slate-700
+        hover:text-slate-900
+      "
+    >
+      👤 Profile
+    </button>
+
+    <button
+      type="button"
+      role="menuitem"
+      className="
+        mt-2
+        w-full
+        text-left
+        text-sm
+        text-slate-700
+        hover:text-slate-900
+      "
+    >
+      ⚙️ Settings
+    </button>
+
+    <button
+      type="button"
+      role="menuitem"
+      className="
+        mt-2
+        w-full
+        text-left
+        text-sm
+        text-slate-700
+        hover:text-slate-900
+      "
+    >
+      ❓ Help
+    </button>
+
+    <button
+      type="button"
+      role="menuitem"
+      onClick={() => {
+        setUser(null);
+        setProfileOpen(false);
+      }}
+      className="
+        mt-2
+        w-full
+        text-left
+        text-sm
+        text-red-600
+        hover:text-red-700
+      "
+    >
+      🚪 Logout
+    </button>
+  </div>
+)}
+
+
           </div>
         ) : (
           <button
