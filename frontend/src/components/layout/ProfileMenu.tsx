@@ -3,6 +3,15 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
+import {
+  Sparkles,
+  History,
+  User,
+  Settings,
+  CircleHelp,
+  LogOut,
+} from 'lucide-react';
+
 type ProfileMenuProps = {
   user: {
     name: string;
@@ -108,97 +117,120 @@ export default function ProfileMenu({
 
           <hr className="my-3" />
 
-          <Link
-            href="/pricing"
-            onClick={() => setProfileOpen(false)}
-            className="
-              block
-              text-sm
-              text-slate-700
-              hover:text-slate-900
-            "
-          >
-            Upgrade to Pro
-          </Link>
+         <Link
+  href="/pricing"
+  role="menuitem"
+  onClick={() => setProfileOpen(false)}
+  className="
+    flex
+    items-center
+    gap-2
+    text-sm
+    text-slate-700
+    hover:text-slate-900
+  "
+>
+  <Sparkles className="h-4 w-4" />
+  Upgrade to Pro
+</Link>
+
+         <button
+  type="button"
+  role="menuitem"
+  className="
+    mt-2
+    flex
+    w-full
+    items-center
+    gap-2
+    text-left
+    text-sm
+    text-slate-700
+    hover:text-slate-900
+  "
+>
+  <History className="h-4 w-4" />
+  History
+</button>
 
           <button
-            type="button"
-            role="menuitem"
-            className="
-              mt-2
-              w-full
-              text-left
-              text-sm
-              text-slate-700
-              hover:text-slate-900
-            "
-          >
-            History
-          </button>
+  type="button"
+  role="menuitem"
+  className="
+    mt-2
+    flex
+    w-full
+    items-center
+    gap-2
+    text-left
+    text-sm
+    text-slate-700
+    hover:text-slate-900
+  "
+>
+  <User className="h-4 w-4" />
+  Profile
+</button>
+<button
+  type="button"
+  role="menuitem"
+  className="
+    mt-2
+    flex
+    w-full
+    items-center
+    gap-2
+    text-left
+    text-sm
+    text-slate-700
+    hover:text-slate-900
+  "
+>
+  <Settings className="h-4 w-4" />
+  Settings
+</button>
 
           <button
-            type="button"
-            role="menuitem"
-            className="
-              mt-2
-              w-full
-              text-left
-              text-sm
-              text-slate-700
-              hover:text-slate-900
-            "
-          >
-            Profile
-          </button>
+  type="button"
+  role="menuitem"
+  className="
+    mt-2
+    flex
+    w-full
+    items-center
+    gap-2
+    text-left
+    text-sm
+    text-slate-700
+    hover:text-slate-900
+  "
+>
+  <CircleHelp className="h-4 w-4" />
+  Help
+</button>
 
-          <button
-            type="button"
-            role="menuitem"
-            className="
-              mt-2
-              w-full
-              text-left
-              text-sm
-              text-slate-700
-              hover:text-slate-900
-            "
-          >
-            Settings
-          </button>
-
-          <button
-            type="button"
-            role="menuitem"
-            className="
-              mt-2
-              w-full
-              text-left
-              text-sm
-              text-slate-700
-              hover:text-slate-900
-            "
-          >
-            Help
-          </button>
-
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              setUser(null);
-              setProfileOpen(false);
-            }}
-            className="
-              mt-2
-              w-full
-              text-left
-              text-sm
-              text-red-600
-              hover:text-red-700
-            "
-          >
-            Logout
-          </button>
+         <button
+  type="button"
+  role="menuitem"
+  onClick={() => {
+    setUser(null);
+    setProfileOpen(false);
+  }}
+  className="
+    mt-2
+    flex
+    w-full
+    items-center
+    gap-2
+    text-left
+    text-sm
+    text-red-600
+    hover:text-red-700
+  "
+>
+  <LogOut className="h-4 w-4" />
+  Logout
+</button>
         </div>
       )}
     </div>
