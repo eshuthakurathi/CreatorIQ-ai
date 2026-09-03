@@ -8,6 +8,7 @@ from app.core.config import settings
 from app.api.v1 import chat, videos, users
 from app.db.base import Base
 from app.db.session import engine
+from app.core.exception_handlers import register_exception_handlers
 
 # Import models so SQLAlchemy knows about all tables before creating them
 from app.models import user, chat as chat_model
@@ -16,6 +17,7 @@ from app.models import user, chat as chat_model
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title=settings.APP_NAME, debug=settings.DEBUG)
+register_exception_handlers(app)
 
 # Register routers
 app.include_router(chat.router, prefix="/api/v1", tags=["Chat"])

@@ -1,22 +1,24 @@
-"""
-config.py - Application settings and environment variables
-All configuration is loaded from the .env file using pydantic-settings.
-"""
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-  # App
   APP_NAME: str = "CreatorIQ Backend"
   DEBUG: bool = False
 
-  # Database
   DATABASE_URL: str
+  AI_SERVICE_URL: str = "http://localhost:8001"
 
-  # AI Module
-  AI_SERVICE_URL: str
+  JWT_SECRET_KEY: str
+  JWT_ALGORITHM: str = "HS256"
+  ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
-  class Config:
-    env_file = ".env"
+  CORS_ORIGINS: str = "http://localhost:3000"
+
+  model_config = SettingsConfigDict(
+    env_file=".env",
+    env_file_encoding="utf-8",
+    extra="ignore",
+  )
+
 
 settings = Settings()
