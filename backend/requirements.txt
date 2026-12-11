@@ -6,3 +6,13 @@ pydantic
 pydantic-settings
 python-dotenv
 httpx
+
+yt-dlp
+youtube-transcript-api
+sentence-transformers
+chromadb
+groq
+torch
+transformers
+bcrypt
+python-jose[cryptography]

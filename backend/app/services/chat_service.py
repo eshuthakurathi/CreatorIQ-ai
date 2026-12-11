@@ -1,42 +1,110 @@
-"""
-chat_service.py - Business logic for chat.
-Handles pre and post AI logic: limit checks, saving history, formatting.
-"""
 
+import os
+
+from dotenv import load_dotenv
+from pathlib import Path
+from groq import Groq
 from sqlalchemy.orm import Session
-from app.models.chat import ChatHistory
-from app.services.ai_service import get_ai_response
-from app.utils.response import error_response
+from fastapi import HTTPException
+from app.models.chat import ChatMessage
+from app.models.video import Video
+from app.services.rag_service import retrieve_context, build_rag_prompt
+
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+
 
 async def handle_chat(video_id: str, user_id: int, message: str, db: Session):
-  # PRE-AI: Check user message limit
-  message_count = db.query(ChatHistory).filter(
-    ChatHistory.user_id == user_id
-  ).count()
+    video = db.query(Video).filter(
+        Video.youtube_video_id == video_id,
+        Video.user_id == user_id
+    ).first()
 
-  if message_count >= 50:
-    return error_response("Message limit reached. Upgrade to premium.", 403)
+    if not video:
+        raise HTTPException(status_code=404, detail="Video not found or access denied.")
 
-  # Call AI module
-  ai_response = await get_ai_response(video_id, message)
+    retrieval = retrieve_context(video_id, message)
 
-  # POST-AI: Save user message
-  user_msg = ChatHistory(
-    user_id=user_id,
-    video_id=video_id,
-    role="user",
-    message=message
-  )
-  db.add(user_msg)
+    if not retrieval["found"]:
+        context = ""
+    else:
+        context = retrieval["context"]
 
-  # POST-AI: Save AI response
-  ai_msg = ChatHistory(
-    user_id=user_id,
-    video_id=video_id,
-    role="assistant",
-    message=ai_response
-  )
-  db.add(ai_msg)
-  db.commit()
+    prompt = build_rag_prompt(message, context)
 
-  return {"role": "assistant", "message": ai_response}
+    client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
+    response = client.chat.completions.create(
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+        messages=[
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ],
+        temperature=0.3
+    )
+
+    answer = response.choices[0].message.content
+
+    user_message = ChatMessage(
+        user_id=user_id,
+        video_id=video_id,
+        role="user",
+        message=message
+    )
+
+    assistant_message = ChatMessage(
+        user_id=user_id,
+        video_id=video_id,
+        role="assistant",
+        message=answer
+    )
+
+    db.add_all([user_message, assistant_message])
+    db.commit()
+    db.refresh(assistant_message)
+
+    return {
+        "id": assistant_message.id,
+        "video_id": video_id,
+        "role": "assistant",
+        "message": answer,
+        "sources": retrieval["sources"]
+    }
+
+def get_chat_history(
+    video_id: str,
+    user_id: int,
+    db: Session
+) -> list[dict]:
+    video = db.query(Video).filter(
+        Video.youtube_video_id == video_id,
+        Video.user_id == user_id
+    ).first()
+
+    if not video:
+        raise HTTPException(
+            status_code=404,
+            detail="Video not found or access denied."
+        )
+
+    messages = (
+        db.query(ChatMessage)
+        .filter(
+            ChatMessage.video_id == video_id,
+            ChatMessage.user_id == user_id
+        )
+        .order_by(ChatMessage.created_at.asc(), ChatMessage.id.asc())
+        .all()
+    )
+
+    return [
+        {
+            "id": message.id,
+            "video_id": message.video_id,
+            "role": message.role,
+            "message": message.message,
+            "created_at": message.created_at
+        }
+        for message in messages
+    ]

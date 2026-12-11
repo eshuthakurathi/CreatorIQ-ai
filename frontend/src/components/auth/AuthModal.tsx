@@ -1,0 +1,170 @@
+'use client';
+
+import Button from '@/components/ui/button';
+import { useAuth } from '@/hooks/useAuth';
+import Input from '@/components/ui/input';
+import type { User } from '@/types/user';
+import { X } from 'lucide-react';
+import { FcGoogle } from 'react-icons/fc';
+import { useState } from 'react';
+
+type AuthModalProps = {
+  onClose: () => void;
+  setUser: (user: User) => void;
+};
+
+type Mode = 'login' | 'signup';
+
+export default function AuthModal({ onClose, setUser }: AuthModalProps) {
+  const [mode, setMode] = useState<Mode>('login');
+
+  const { register, handleSubmit, errors, onSubmit } = useAuth({
+    setUser,
+    onSuccess: onClose,
+  });
+
+  return (
+    <div
+      onClick={onClose}
+      className="
+      fixed inset-0 z-50
+      flex items-center justify-center
+      bg-black/40 backdrop-blur-sm
+      "
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="
+        relative
+        w-full max-w-md
+        rounded-2xl
+        bg-white
+        p-8
+        shadow-xl
+        "
+      >
+        <button
+          onClick={onClose}
+          className="absolute right-4 top-4 text-slate-500"
+        >
+          <X size={20} />
+        </button>
+        <div className="text-center">
+          <h2 className="text-2xl font-semibold text-slate-900">
+            CreatorIQ.ai
+          </h2>
+
+          <p className="mt-2 text-sm text-slate-600">
+            {mode === 'login'
+              ? 'Welcome back! Login to continue'
+              : 'Create your account to get started'}
+          </p>
+        </div>
+
+        <button
+          className="
+          mt-8
+          flex w-full items-center justify-center gap-3
+          rounded-xl
+          border border-slate-500
+          px-4 py-3
+          font-medium text-slate-900
+          hover:bg-slate-50
+          "
+        >
+          <FcGoogle size={22} />
+          Continue with Google
+        </button>
+
+        <div className="my-6 flex items-center gap-4">
+          <div className="h-px flex-1 bg-slate-500" />
+          <span className="text-sm text-slate-500">OR</span>
+          <div className="h-px flex-1 bg-slate-500" />
+        </div>
+
+        <form onSubmit={handleSubmit(onSubmit)} noValidate>
+          {mode === 'signup' && (
+            <>
+              <Input
+                type="text"
+                placeholder="Name"
+                {...register('name')}
+                className="w-full"
+              />
+              {errors.name && (
+                <p className="mt-1 text-sm text-red-500">
+                  {errors.name.message}
+                </p>
+              )}
+            </>
+          )}
+
+          <Input
+            type="email"
+            placeholder="Email"
+            {...register('email')}
+            className="mt-4 w-full"
+          />
+          {mode === 'signup' && errors.email && (
+            <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
+          )}
+          <Input
+            type="password"
+            placeholder="Password"
+            {...register('password')}
+            className="mt-4 w-full"
+          />
+          {mode === 'signup' && errors.password && (
+            <p className="mt-1 text-sm text-red-500">
+              {errors.password.message}
+            </p>
+          )}
+
+          {mode === 'signup' && (
+            <>
+              <Input
+                type="password"
+                placeholder="Confirm Password"
+                {...register('confirmPassword')}
+                className="mt-4 w-full"
+              />
+              {errors.confirmPassword && (
+                <p className="mt-1 text-sm text-red-500">
+                  {errors.confirmPassword.message}
+                </p>
+              )}
+            </>
+          )}
+
+          <Button type="submit" className="mt-5 w-full">
+            {mode === 'login' ? 'Login' : 'Create Account'}
+          </Button>
+        </form>
+
+        <p className="mt-5 text-center text-sm text-slate-600">
+          {mode === 'login' ? (
+            <>
+              Don&apos;t have an account?{' '}
+              <button
+                onClick={() => setMode('signup')}
+                className="font-medium text-slate-900"
+              >
+                Sign Up
+              </button>
+            </>
+          ) : (
+            <>
+              Already have an account?{' '}
+              <button
+                onClick={() => setMode('login')}
+                className="font-medium text-slate-900"
+              >
+                Login
+              </button>
+            </>
+          )}
+        </p>
+      </div>
+    </div>
+  );
+}
