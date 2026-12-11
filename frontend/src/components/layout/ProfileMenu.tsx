@@ -20,10 +20,7 @@ type ProfileMenuProps = {
   setUser: (user: null) => void;
 };
 
-export default function ProfileMenu({
-  user,
-  setUser,
-}: ProfileMenuProps) {
+export default function ProfileMenu({ user, setUser }: ProfileMenuProps) {
   const [profileOpen, setProfileOpen] = useState(false);
 
   const profileRef = useRef<HTMLDivElement>(null);
@@ -55,10 +52,7 @@ export default function ProfileMenu({
     document.addEventListener('mousedown', handleClickOutside);
 
     return () => {
-      document.removeEventListener(
-        'mousedown',
-        handleClickOutside,
-      );
+      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
 
@@ -70,9 +64,7 @@ export default function ProfileMenu({
         aria-haspopup="true"
         aria-controls="profile-menu"
         aria-label={`Account menu for ${user.name}`}
-        onClick={() =>
-          setProfileOpen((prev) => !prev)
-        }
+        onClick={() => setProfileOpen((prev) => !prev)}
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             setProfileOpen(false);
@@ -107,21 +99,17 @@ export default function ProfileMenu({
             shadow-lg
           "
         >
-          <p className="text-sm font-medium text-slate-900">
-            {user.name}
-          </p>
+          <p className="text-sm font-medium text-slate-900">{user.name}</p>
 
-          <p className="text-xs text-slate-500">
-            {user.email}
-          </p>
+          <p className="text-xs text-slate-500">{user.email}</p>
 
           <hr className="my-3" />
 
-         <Link
-  href="/pricing"
-  role="menuitem"
-  onClick={() => setProfileOpen(false)}
-  className="
+          <Link
+            href="/pricing"
+            role="menuitem"
+            onClick={() => setProfileOpen(false)}
+            className="
     flex
     items-center
     gap-2
@@ -129,15 +117,16 @@ export default function ProfileMenu({
     text-slate-700
     hover:text-slate-900
   "
->
-  <Sparkles className="h-4 w-4" />
-  Upgrade to Pro
-</Link>
+          >
+            <Sparkles className="h-4 w-4" />
+            Upgrade to Pro
+          </Link>
 
-         <button
-  type="button"
-  role="menuitem"
-  className="
+          <Link
+            href="/analyze?history=1"
+            onClick={() => setProfileOpen(false)}
+            role="menuitem"
+            className="
     mt-2
     flex
     w-full
@@ -148,52 +137,15 @@ export default function ProfileMenu({
     text-slate-700
     hover:text-slate-900
   "
->
-  <History className="h-4 w-4" />
-  History
-</button>
-
-          <button
-  type="button"
-  role="menuitem"
-  className="
-    mt-2
-    flex
-    w-full
-    items-center
-    gap-2
-    text-left
-    text-sm
-    text-slate-700
-    hover:text-slate-900
-  "
->
-  <User className="h-4 w-4" />
-  Profile
-</button>
-<button
-  type="button"
-  role="menuitem"
-  className="
-    mt-2
-    flex
-    w-full
-    items-center
-    gap-2
-    text-left
-    text-sm
-    text-slate-700
-    hover:text-slate-900
-  "
->
-  <Settings className="h-4 w-4" />
-  Settings
-</button>
+          >
+            <History className="h-4 w-4" />
+            History
+          </Link>
 
           <button
-  type="button"
-  role="menuitem"
-  className="
+            type="button"
+            role="menuitem"
+            className="
     mt-2
     flex
     w-full
@@ -204,19 +156,56 @@ export default function ProfileMenu({
     text-slate-700
     hover:text-slate-900
   "
->
-  <CircleHelp className="h-4 w-4" />
-  Help
-</button>
+          >
+            <User className="h-4 w-4" />
+            Profile
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            className="
+    mt-2
+    flex
+    w-full
+    items-center
+    gap-2
+    text-left
+    text-sm
+    text-slate-700
+    hover:text-slate-900
+  "
+          >
+            <Settings className="h-4 w-4" />
+            Settings
+          </button>
 
-         <button
-  type="button"
-  role="menuitem"
-  onClick={() => {
-    setUser(null);
-    setProfileOpen(false);
-  }}
-  className="
+          <button
+            type="button"
+            role="menuitem"
+            className="
+    mt-2
+    flex
+    w-full
+    items-center
+    gap-2
+    text-left
+    text-sm
+    text-slate-700
+    hover:text-slate-900
+  "
+          >
+            <CircleHelp className="h-4 w-4" />
+            Help
+          </button>
+
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setUser(null);
+              setProfileOpen(false);
+            }}
+            className="
     mt-2
     flex
     w-full
@@ -227,10 +216,10 @@ export default function ProfileMenu({
     text-red-600
     hover:text-red-700
   "
->
-  <LogOut className="h-4 w-4" />
-  Logout
-</button>
+          >
+            <LogOut className="h-4 w-4" />
+            Logout
+          </button>
         </div>
       )}
     </div>

@@ -3,25 +3,27 @@
 import Button from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 import Input from '@/components/ui/input';
-import type { User } from '@/types/user';
+
 import { X } from 'lucide-react';
-import { FcGoogle } from 'react-icons/fc';
+
 import { useState } from 'react';
 
 type AuthModalProps = {
   onClose: () => void;
-  setUser: (user: User) => void;
 };
 
 type Mode = 'login' | 'signup';
 
-export default function AuthModal({ onClose, setUser }: AuthModalProps) {
+export default function AuthModal({ onClose }: AuthModalProps) {
   const [mode, setMode] = useState<Mode>('login');
 
-  const { register, handleSubmit, errors, onSubmit } = useAuth({
-    setUser,
-    onSuccess: onClose,
-  });
+  const {
+    register,
+    handleSubmit,
+    clearErrors,
+    formState: { errors, isSubmitting },
+    onSubmit,
+  } = useAuth(mode, onClose);
 
   return (
     <div
@@ -61,28 +63,7 @@ export default function AuthModal({ onClose, setUser }: AuthModalProps) {
           </p>
         </div>
 
-        <button
-          className="
-          mt-8
-          flex w-full items-center justify-center gap-3
-          rounded-xl
-          border border-slate-500
-          px-4 py-3
-          font-medium text-slate-900
-          hover:bg-slate-50
-          "
-        >
-          <FcGoogle size={22} />
-          Continue with Google
-        </button>
-
-        <div className="my-6 flex items-center gap-4">
-          <div className="h-px flex-1 bg-slate-500" />
-          <span className="text-sm text-slate-500">OR</span>
-          <div className="h-px flex-1 bg-slate-500" />
-        </div>
-
-        <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <form onSubmit={handleSubmit(onSubmit)}>
           {mode === 'signup' && (
             <>
               <Input
@@ -102,19 +83,21 @@ export default function AuthModal({ onClose, setUser }: AuthModalProps) {
           <Input
             type="email"
             placeholder="Email"
+            required
             {...register('email')}
             className="mt-4 w-full"
           />
-          {mode === 'signup' && errors.email && (
+          {errors.email && (
             <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
           )}
           <Input
             type="password"
             placeholder="Password"
+            required
             {...register('password')}
             className="mt-4 w-full"
           />
-          {mode === 'signup' && errors.password && (
+          {errors.password && (
             <p className="mt-1 text-sm text-red-500">
               {errors.password.message}
             </p>
@@ -136,7 +119,10 @@ export default function AuthModal({ onClose, setUser }: AuthModalProps) {
             </>
           )}
 
-          <Button type="submit" className="mt-5 w-full">
+          <p role="alert" className="text-sm text-red-600">
+            {errors.root?.message}
+          </p>
+          <Button disabled={isSubmitting} type="submit" className="mt-5 w-full">
             {mode === 'login' ? 'Login' : 'Create Account'}
           </Button>
         </form>
@@ -146,7 +132,11 @@ export default function AuthModal({ onClose, setUser }: AuthModalProps) {
             <>
               Don&apos;t have an account?{' '}
               <button
-                onClick={() => setMode('signup')}
+                disabled={isSubmitting}
+                onClick={() => {
+                  clearErrors();
+                  setMode('signup');
+                }}
                 className="font-medium text-slate-900"
               >
                 Sign Up
@@ -156,7 +146,11 @@ export default function AuthModal({ onClose, setUser }: AuthModalProps) {
             <>
               Already have an account?{' '}
               <button
-                onClick={() => setMode('login')}
+                disabled={isSubmitting}
+                onClick={() => {
+                  clearErrors();
+                  setMode('login');
+                }}
                 className="font-medium text-slate-900"
               >
                 Login

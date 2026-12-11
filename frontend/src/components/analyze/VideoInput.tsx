@@ -21,7 +21,7 @@ export default function VideoInput({
           value={url}
           disabled={status === 'loading'}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="Paste a YouTube, Reels, TikTok, or Shorts link..."
+          placeholder="Paste a YouTube video or Shorts link..."
           className="flex-1 focus:ring-2 focus:ring-[#FF5A36]/50"
         />
 

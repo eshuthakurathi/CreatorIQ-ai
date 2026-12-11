@@ -1,65 +1,72 @@
-import type { Message } from '@/types/message';
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
+import { api, errorText } from '@/services/api';
+type ChatMessage = {
+  id: number | string;
+  role: 'user' | 'assistant';
+  message: string;
+};
 
-export function useChat() {
+export function useChat(videoId: string) {
   const [question, setQuestion] = useState('');
-
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: crypto.randomUUID(),
-      role: 'assistant',
-      content:
-        'I have analyzed this video. Ask me anything about its performance, engagement, hooks, retention, or audience behavior.',
-    },
-  ]);
-
-  const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [busy, setBusy] = useState(true);
+  const [error, setError] = useState('');
+  const chatEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({
-      behavior: 'smooth',
-    });
+    let active = true;
+    api<{ data: ChatMessage[] }>('/chat/history/' + encodeURIComponent(videoId))
+      .then(({ data }) => {
+        if (active) setMessages(data);
+      })
+      .catch((e) => {
+        if (active) setError(errorText(e));
+      })
+      .finally(() => {
+        if (active) setBusy(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [videoId]);
+
+  useEffect(() => {
+    if (messages.length)
+      chatEndRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      });
   }, [messages]);
 
-  function handleSend() {
-    if (!question.trim()) return;
-
-    const userMessage: Message = {
-      id: crypto.randomUUID(),
-      role: 'user',
-      content: question,
-    };
-
-    const aiResponse: Message = {
-      id: crypto.randomUUID(),
-      role: 'assistant',
-      content:
-        'This is a demo response. Later this will come from the AI backend.',
-    };
-
-    const q = question.toLowerCase();
-
-    if (q.includes('perform')) {
-      aiResponse.content =
-        'This video performed well because the first 5 seconds created curiosity and maintained strong audience retention.';
-    } else if (q.includes('strongest')) {
-      aiResponse.content =
-        'The strongest part was the opening hook. Viewers stayed engaged during the first 15 seconds.';
-    } else if (q.includes('improve')) {
-      aiResponse.content =
-        'Try introducing the value proposition earlier and use more visual pattern interruptions.';
+  async function handleSend() {
+    const message = question.trim();
+    if (!message || busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      const { data } = await api<{ data: ChatMessage }>('/chat', {
+        video_id: videoId,
+        message,
+      });
+      setMessages((prev) => [
+        ...prev,
+        { id: 'user-' + data.id, role: 'user', message },
+        data,
+      ]);
+      setQuestion('');
+    } catch (e) {
+      setError(errorText(e));
+    } finally {
+      setBusy(false);
     }
-
-    setMessages((prev) => [...prev, userMessage, aiResponse]);
-
-    setQuestion('');
   }
-
   return {
     question,
     setQuestion,
     messages,
     chatEndRef,
     handleSend,
+    busy,
+    error,
   };
 }

@@ -1,31 +1,50 @@
-import Card from '@/components/ui/card';
+﻿import Card from '@/components/ui/card';
+import type { Video } from '@/services/videoService';
 
-type VideoInfoProps = {
-  title?: string;
-  views?: number;
-  platform?: string;
-};
-
-export default function VideoInfo({
-  title = 'Why I Switched My Morning Routine',
-  views = 2100000,
-  platform = 'YouTube',
-}: VideoInfoProps) {
+export default function VideoInfo({ video }: { video: Video }) {
+  const insights = video.insights;
   return (
-    <Card>
-      <h2 className="text-2xl font-semibold text-slate-900">{title}</h2>
-
-      <div className="mt-4 flex flex-wrap gap-3">
-        <span className="rounded-full bg-slate-100 px-4 py-1 text-sm text-slate-700">
-          {views.toLocaleString()} views
-        </span>
-        <span className="rounded-full bg-slate-100 px-4 py-1 text-sm text-slate-700">
-          {platform}
-        </span>
-        <span className="rounded-full bg-green-100 px-4 py-1 text-sm text-green-700">
-          Analysis Complete
-        </span>
-      </div>
+    <Card className="space-y-4 text-slate-800">
+      <h2 className="text-2xl font-semibold">{video.title}</h2>
+      <p>
+        {[
+          video.channel,
+          video.duration != null
+            ? Math.floor(video.duration / 60) +
+              'm ' +
+              (video.duration % 60) +
+              's'
+            : null,
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+      </p>
+      {insights?.summary && <p>{insights.summary}</p>}
+      {insights?.content_type && (
+        <p>
+          <strong>Content type</strong> · {insights.content_type}
+        </p>
+      )}
+      {insights?.target_audience && (
+        <p>
+          <strong>Audience</strong> · {insights.target_audience}
+        </p>
+      )}
+      {insights?.key_topics?.length ? (
+        <p>
+          <strong>Topics</strong> · {insights.key_topics.join(', ')}
+        </p>
+      ) : null}
+      {insights?.key_takeaways?.length ? (
+        <div>
+          <h3 className="font-semibold">Key takeaways</h3>
+          <ul className="list-disc pl-5">
+            {insights.key_takeaways.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </Card>
   );
 }

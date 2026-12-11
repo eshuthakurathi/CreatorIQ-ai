@@ -13,11 +13,8 @@ const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), {
 });
 
 export default function Navbar() {
-  
   const [showLogin, setShowLogin] = useState(false);
-  const { user, setUser } = useAuthContext();
- 
-
+  const { user, logout } = useAuthContext();
 
   return (
     <>
@@ -34,7 +31,6 @@ export default function Navbar() {
 
           <FeaturesMenu />
 
-
           {/* About */}
           <Link href="/#about" className="transition hover:text-slate-900">
             About
@@ -43,14 +39,11 @@ export default function Navbar() {
         {/* Login */}
 
         {user ? (
-  <ProfileMenu
-    user={user}
-    setUser={setUser}
-  />
-) : (
-  <button
-    onClick={() => setShowLogin(true)}
-    className="
+          <ProfileMenu user={user} setUser={logout} />
+        ) : (
+          <button
+            onClick={() => setShowLogin(true)}
+            className="
       rounded-full
       border border-slate-300
       px-4 py-2
@@ -60,16 +53,13 @@ export default function Navbar() {
       transition
       hover:bg-white/70
     "
-  >
-    Login
-  </button>
-)}
-       
+          >
+            Login
+          </button>
+        )}
       </nav>
 
-      {showLogin && (
-        <AuthModal onClose={() => setShowLogin(false)} setUser={setUser} />
-      )}
+      {showLogin && <AuthModal onClose={() => setShowLogin(false)} />}
     </>
   );
 }

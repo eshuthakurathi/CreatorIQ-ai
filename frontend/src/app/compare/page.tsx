@@ -1,179 +1,88 @@
-'use client';
+﻿'use client';
 
+import { useState } from 'react';
 import Navbar from '@/components/layout/Navbar';
-import { compareVideos } from '@/services/videoService';
-import type { CompareResult } from '@/types/compareResult';
-import type { Status } from '@/types/status';
-import { useCriteriaToggle } from '@/hooks/useCriteriaToggle';
+import GradientBackground from '@/components/layout/GradientBackground';
+import VideoInfo from '@/components/analyze/VideoInfo';
 import Button from '@/components/ui/button';
 import Input from '@/components/ui/input';
-import { useState } from 'react';
-import VideoCard from '@/components/compare/VideoCard';
+import { analyzeVideo, type Video } from '@/services/videoService';
+import { errorText } from '@/services/api';
+import { useAuthContext } from '@/context/AuthContext';
 
-import GradientBackground from '@/components/layout/GradientBackground';
-
-const criteriaOptions = [
-  {
-    id: 'hooks',
-    label: 'Hooks',
-  },
-  {
-    id: 'retention',
-    label: 'Retention',
-  },
-  {
-    id: 'likes',
-    label: 'Likes',
-  },
-  {
-    id: 'views',
-    label: 'Views',
-  },
-  {
-    id: 'comments',
-    label: 'Comments',
-  },
-  {
-    id: 'engagement',
-    label: 'Engagement',
-  },
-];
-
-export default function ComparePage() {
+function CompareForm() {
   const [urlA, setUrlA] = useState('');
   const [urlB, setUrlB] = useState('');
-
-  const [status, setStatus] = useState<Status>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
-
-  const [result, setResult] = useState<CompareResult | null>(null);
-
-  const { selectedCriteria, toggleCriteria } = useCriteriaToggle();
-
-  async function handleCompare() {
-    if (!urlA.trim() || !urlB.trim()) {
-      setErrorMessage('Please paste both video URLs.');
-      setStatus('error');
-      return;
+  const [videos, setVideos] = useState<Video[]>([]);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  async function compare(event: React.FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setVideos([]);
+    setError('');
+    try {
+      const first = await analyzeVideo(urlA);
+      const second =
+        urlA.trim() === urlB.trim() ? first : await analyzeVideo(urlB);
+      setVideos([first, second]);
+    } catch (e) {
+      setError(errorText(e));
+    } finally {
+      setBusy(false);
     }
-
-    setStatus('loading');
-    setResult(null);
-
-    const compareResult = await compareVideos(urlA, urlB);
-
-    setResult(compareResult);
-    setStatus('success');
   }
-
+  return (
+    <div className="mx-auto mt-20 w-full max-w-4xl space-y-6 px-6 pb-12">
+      <h1 className="text-center text-4xl font-bold">Compare Your Videos</h1>
+      <p className="text-center">
+        Compare the topics, audiences, and takeaways of two YouTube videos.
+      </p>
+      <form
+        onSubmit={compare}
+        className="space-y-4 rounded-3xl border bg-white/70 p-8"
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          <Input
+            type="url"
+            required
+            disabled={busy}
+            value={urlA}
+            onChange={(e) => setUrlA(e.target.value)}
+            placeholder="First YouTube URL"
+          />
+          <Input
+            type="url"
+            required
+            disabled={busy}
+            value={urlB}
+            onChange={(e) => setUrlB(e.target.value)}
+            placeholder="Second YouTube URL"
+          />
+        </div>
+        {error && (
+          <p role="alert" className="text-red-600">
+            {error}
+          </p>
+        )}
+        <Button disabled={busy} className="w-full">
+          {busy ? 'Analyzing videos…' : 'Compare videos'}
+        </Button>
+      </form>
+      <div className="grid gap-6 md:grid-cols-2">
+        {videos.map((video, i) => (
+          <VideoInfo key={i} video={video} />
+        ))}
+      </div>
+    </div>
+  );
+}
+export default function ComparePage() {
+  const { user } = useAuthContext();
   return (
     <GradientBackground>
       <Navbar />
-      <div className="mx-auto mt-20 w-full max-w-4xl px-6">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-slate-900">
-            Compare Your Videos
-          </h1>
-
-          <p className="mt-4 text-lg text-slate-600">
-            Discover why one video performs better using AI-powered insights.
-          </p>
-        </div>
-
-        {/* Input Section */}
-
-        <div className="mt-10 rounded-3xl border border-slate-200 bg-white/70 p-8 shadow-lg">
-          <div className="grid gap-4 md:grid-cols-2">
-            <Input
-              value={urlA}
-              onChange={(e) => setUrlA(e.target.value)}
-              placeholder="Paste first video URL..."
-              className="focus:border-blue-500"
-            />
-
-            <Input
-              value={urlB}
-              onChange={(e) => setUrlB(e.target.value)}
-              placeholder="Paste second video URL..."
-              className="focus:border-blue-500"
-            />
-          </div>
-
-          {/* Comparison Criteria */}
-
-          <div className="mt-6">
-            <p className="text-sm font-semibold text-slate-900">
-              Compare based on:
-            </p>
-
-            <div className="mt-3 flex flex-wrap gap-3">
-              {criteriaOptions.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => toggleCriteria(item.id)}
-                  className={`
-          rounded-full
-          border
-          px-4
-          py-2
-          text-sm
-          transition
-
-          ${
-            selectedCriteria.includes(item.id)
-              ? 'border-slate-900 bg-slate-900 text-white'
-              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
-          }
-        `}
-                >
-                  {selectedCriteria.includes(item.id)
-                    ? `✓ ${item.label}`
-                    : item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {status === 'error' && (
-            <p className="mt-4 text-sm text-red-500">{errorMessage}</p>
-          )}
-
-          <Button
-            onClick={handleCompare}
-            disabled={status === 'loading'}
-            className="mt-6 w-full"
-          >
-            {status === 'loading' ? 'Analyzing Videos...' : 'Compare Videos'}
-          </Button>
-        </div>
-
-        {result && (
-          <div className="mt-10 space-y-6">
-            <div className="grid gap-6 md:grid-cols-2">
-              <VideoCard label="Video A" data={result.videoA} />
-
-              <VideoCard label="Video B" data={result.videoB} />
-            </div>
-
-            <div className="rounded-2xl border border-blue-200 bg-blue-50 p-6">
-              <h2 className="font-semibold text-blue-900">
-                🏆 Winner: {result.winner}
-              </h2>
-
-              <p className="mt-3 text-slate-700">{result.insight}</p>
-            </div>
-
-            <div className="rounded-2xl border border-green-200 bg-green-50 p-6">
-              <h2 className="font-semibold text-green-900">
-                AI Recommendation
-              </h2>
-
-              <p className="mt-3 text-slate-700">{result.recommendation}</p>
-            </div>
-          </div>
-        )}
-      </div>
+      <CompareForm key={user?.email ?? ''} />
     </GradientBackground>
   );
 }

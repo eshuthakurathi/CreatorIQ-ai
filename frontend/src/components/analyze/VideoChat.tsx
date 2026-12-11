@@ -2,8 +2,16 @@
 
 import { useChat } from '@/hooks/useChat';
 
-export default function VideoChat() {
-  const { question, setQuestion, messages, chatEndRef, handleSend } = useChat();
+export default function VideoChat({ videoId }: { videoId: string }) {
+  const {
+    question,
+    setQuestion,
+    messages,
+    chatEndRef,
+    handleSend,
+    busy,
+    error,
+  } = useChat(videoId);
 
   return (
     <div
@@ -21,7 +29,7 @@ export default function VideoChat() {
       </h3>
 
       <p className="mt-1 text-sm text-slate-500">
-        Explore hooks, retention, audience behavior, and improvements.
+        Ask about the transcript, topics, and takeaways.
       </p>
 
       <div
@@ -50,15 +58,21 @@ export default function VideoChat() {
               }
             `}
           >
-            {message.content}
+            {message.message}
           </div>
         ))}
 
         <div ref={chatEndRef} />
       </div>
 
+      {error && (
+        <p role="alert" className="text-red-600">
+          {error}
+        </p>
+      )}
       <div className="mt-4 flex gap-2">
         <input
+          disabled={busy}
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
 
@@ -85,6 +99,7 @@ export default function VideoChat() {
         />
 
         <button
+          disabled={busy || !question.trim()}
           onClick={handleSend}
 
           className="
@@ -95,7 +110,7 @@ export default function VideoChat() {
           text-white
           "
         >
-          Send
+          {busy ? 'Please wait?' : 'Send'}
         </button>
       </div>
     </div>

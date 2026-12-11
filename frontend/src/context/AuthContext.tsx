@@ -1,20 +1,34 @@
-'use client';
+﻿'use client';
 
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
+import { currentSession, sessionEvent, saveSession } from '@/services/api';
 import type { User } from '@/types/user';
 
-type AuthContextValue = {
-  user: User | null;
-  setUser: (user: User | null) => void;
-};
+const AuthContext = createContext<
+  { user: User | null; logout: () => void } | undefined
+>(undefined);
 
-const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+function subscribe(update: () => void) {
+  window.addEventListener(sessionEvent, update);
+  return () => window.removeEventListener(sessionEvent, update);
+}
+function snapshot() {
+  return JSON.stringify(currentSession()?.user ?? null);
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-
+  const raw = useSyncExternalStore(subscribe, snapshot, () => 'null');
+  const account = JSON.parse(raw);
+  const user = account
+    ? { name: account.username, email: account.email }
+    : null;
   return (
-    <AuthContext.Provider value={{ user, setUser }}>
+    <AuthContext.Provider value={{ user, logout: () => saveSession(null) }}>
       {children}
     </AuthContext.Provider>
   );
@@ -22,10 +36,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuthContext() {
   const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error('useAuthContext must be used within an AuthProvider');
-  }
-
+  if (!context) throw new Error('AuthProvider is required');
   return context;
 }
